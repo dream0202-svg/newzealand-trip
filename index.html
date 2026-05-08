@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新西兰南岛 · 秋日公路旅行 | New Zealand Road Trip</title>
+
+  <!-- Fonts: Playfair Display (serif) + Inter (sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,500&family=Noto+Serif+SC:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ═══════════════════════════════════════
+       CSS Variables — 杂志色板
+    ═══════════════════════════════════════ */
+    :root {
+      --cream: #FAF7F2;
+      --warm-white: #FFFDF9;
+      --charcoal: #1A1A1A;
+      --text-primary: #2C2C2C;
+      --text-secondary: #6B6B6B;
+      --text-muted: #9A9A9A;
+      --gold: #A68A5C;
+      --gold-light: #C9A96E;
+      --accent: #8B7355;
+      --border-light: #E8E4DE;
+      --border-subtle: #F0EDE8;
+      --shadow-soft: 0 2px 20px rgba(0,0,0,0.06);
+      --shadow-medium: 0 4px 30px rgba(0,0,0,0.08);
+      --shadow-elevated: 0 8px 50px rgba(0,0,0,0.12);
+      --font-serif: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-cn: 'Noto Serif SC', 'Songti SC', serif;
+    }
+
+    /* ═══ Reset ═══ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background-color: var(--cream);
+      line-height: 1.7;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ═══ Typography ═══ */
+    .font-serif { font-family: var(--font-serif); }
+    .font-cn { font-family: var(--font-cn); }
+    .text-gold { color: var(--gold); }
+    .text-muted { color: var(--text-muted); }
+    .text-secondary { color: var(--text-secondary); }
+
+    /* ━━━ Hero Section ━━━ */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(26,26,26,0.15) 0%, rgba(26,26,26,0.55) 100%);
+    }
+    .hero-bg {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+    .hero-overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.1) 0%,
+        rgba(0,0,0,0.3) 50%,
+        rgba(26,26,26,0.75) 100%
+      );
+      z-index: -1;
+    }
+    .hero-content {
+      text-align: center;
+      padding: 60px 24px 80px;
+      width: 100%;
+      max-width: 800px;
+    }
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-size: clamp(14px, 2.5vw, 18px);
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 16px;
+      font-weight: 400;
+    }
+    .hero-title {
+      font-family: var(--font-cn);
+      font-size: clamp(36px, 7vw, 72px);
+      font-weight: 300;
+      color: #fff;
+      letter-spacing: 8px;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+    .hero-title-en {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(18px, 3vw, 30px);
+      font-weight: 300;
+      color: var(--gold-light);
+      letter-spacing: 3px;
+      margin-bottom: 32px;
+    }
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 1px;
+    }
+    .hero-meta span {
+      position: relative;
+      padding: 0 0 0 16px;
+    }
+    .hero-meta span::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%; transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0.8;
+    }
+    .hero-meta span:first-child::before { display: none; }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      animation: float 2s ease-in-out infinite;
+    }
+    .scroll-hint-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.5));
+      margin: 10px auto 0;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ━━━ Navigation Bar ━━━ */
+    .nav-bar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      background: var(--cream);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .nav-bar.scrolled {
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 20px rgba(0,0,0,0.05);
+      padding: 10px 40px;
+    }
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--charcoal);
+      transition: color 0.3s;
+      letter-spacing: 2px;
+    }
+    .nav-bar.scrolled .nav-logo { color: var(--charcoal); }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      transition: color 0.3s;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-bar.scrolled .nav-links a { color: var(--text-secondary); }
+    .nav-bar.scrolled .nav-links a:hover { color: var(--gold); }
+
+    /* ━━━ Day Tab Nav (sticky top bar, minimal style) ━━━ */
+    .day-tab-nav {
+      display: none;
+      position: sticky;
+      top: 0; left: 0;
+      width: 100%;
+      z-index: 998;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border-light);
+      padding: 10px 16px;
+      /* Don't use overflow-x:auto — it eats touch/click events on mobile.
+         Use flex-wrap instead; content is short enough to wrap. */
+      touch-action: manipulation;
+    }
+    .day-tab-inner {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      justify-content: flex-start;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      touch-action: pan-x pinch-zoom; /* allow horizontal scroll but still let taps through */
+    }
+    .day-tab-inner::-webkit-scrollbar { display: none; }
+    .day-tab {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 14px;
+      border: 1px solid var(--border-light);
+      border-radius: 2px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: all 0.15s ease;
+      cursor: pointer;
+      white-space: nowrap;
+      background: transparent;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      position: relative;
+    }
+    .day-tab:hover {
+      border-color: var(--gold);
+      color: var(--charcoal);
+    }
+    .day-tab.active {
+      background: #1a1a1a;
+      color: #fff;
+      border-color: #1a1a1a;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .day-tab.active:hover {
+      background: #1a1a1a;
+      color: #fff;
+      border-color: #1a1a1a;
+    }
+
+    /* ━━━ Section Base ═══ */
+    .section {
+      padding: 100px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .section-label {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-cn);
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 300;
+      letter-spacing: 6px;
+      color: var(--charcoal);
+      margin-bottom: 16px;
+    }
+    .section-divider {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto;
+    }
+    .section-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 24px auto 0;
+      line-height: 1.8;
+    }
+
+    /* ━━━ Overview Table ═══ */
+    .overview-table-wrap {
+      margin-top: 60px;
+      overflow-x: auto;
+      border-radius: 2px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+    }
+    .overview-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--warm-white);
+      font-size: 14px;
+    }
+    .overview-table thead {
+      background: var(--charcoal);
+      color: #fff;
+    }
+    .overview-table th {
+      padding: 14px 20px;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: rgba(255,255,255,0.6);
+      white-space: nowrap;
+    }
+    .overview-table tbody tr {
+      transition: background 0.25s ease;
+      cursor: pointer;
+    }
+    .overview-table tbody tr:hover {
+      background: rgba(166,138,92,0.06);
+    }
+    .overview-table tbody tr + tr {
+      border-top: 1px solid var(--border-subtle);
+    }
+    .overview-table td {
+      padding: 16px 20px;
+      vertical-align: middle;
+      line-height: 1.5;
+    }
+
+    .table-date {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+    .table-theme {
+      display: block;
+      font-family: var(--font-cn);
+      font-size: 15px;
+      color: var(--charcoal);
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    .table-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 1px;
+      font-family: var(--font-serif);
+    }
+    .table-route {
+      color: var(--text-secondary);
+      min-width: 220px;
+    }
+    .hide-mobile { }
+
+    /* Summary bar */
+    .summary-bar {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      padding: 48px 24px;
+      background: var(--charcoal);
+      color: #fff;
+      flex-wrap: wrap;
+      margin: 80px 0 0;
+      border-radius: 2px;
+    }
+    .summary-item {
+      text-align: center;
+      min-width: 100px;
+    }
+    .summary-num {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 300;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .summary-label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ━━━ Watercolor Map + Pin Labels ═══ */
+    .map-section {
+      background: var(--warm-white);
+      padding: 100px 24px;
+    }
+    .map-artwork {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      border-radius: 3px;
+      overflow: hidden;
+      box-shadow: var(--shadow-elevated);
+      border: 1px solid var(--border-light);
+    }
+    .map-bg-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Pin labels — absolute positioned over the image */
+    .map-pin {
+      position: absolute;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transform: translate(-50%, -50%);
+      cursor: default;
+      transition: transform 0.25s ease;
+      white-space: nowrap;
+    }
+    .map-pin:hover {
+      transform: translate(-50%, -55%) scale(1.08);
+      z-index: 20;
+    }
+    .map-pin[data-subtle] {
+      opacity: 0.72;
+    }
+    .map-pin[data-subtle]:hover {
+      opacity: 1;
+    }
+
+    .pin-label {
+      display: inline-flex;
+      flex-direction: column;
+      background: rgba(26, 26, 26, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 13px;
+      line-height: 1.35;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+      pointer-events: none;
+    }
+    .pin-label b {
+      font-family: var(--font-cn);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+    .pin-label em {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+      margin-top: 1px;
+    }
+
+    /* Info badge */
+    .map-info-badge {
+      position: absolute;
+      bottom: 18px; left: 18px;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(26,26,26,0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #fff;
+      font-size: 12px;
+      letter-spacing: 1px;
+      padding: 9px 18px;
+      border-radius: 20px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+    }
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #FFD700;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.3); }
+    }
+
+    .map-caption {
+      text-align: center;
+      margin-top: 24px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Route stop list below map */
+    .map-route-list {
+      max-width: 900px;
+      margin: 48px auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .map-route-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.6);
+      border-radius: 2px;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.3s ease;
+    }
+    .map-route-item:hover {
+      background: var(--warm-white);
+      box-shadow: var(--shadow-soft);
+      transform: translateY(-1px);
+      border-color: var(--gold);
+    }
+    .map-route-num {
+      flex-shrink: 0;
+      width: 26px; height: 26px;
+      line-height: 26px;
+      text-align: center;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: var(--font-serif);
+      color: #fff;
+      background: var(--gold);
+    }
+    .map-route-text {
+      font-size: 13px;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    /* ═══ Daily Detail Sections ════ */
+
+    .day-section {
+      max-width: 1000px;
+      margin: 0 auto;
+      scroll-margin-top: 80px;
+    }
+    .day-hero-image {
+      width: 100%;
+      height: 55vh;
+      min-height: 380px;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+    .day-header {
+      text-align: center;
+      padding: 56px 24px 40px;
+    }
+    .day-number {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--gold);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .day-title {
+      font-family: var(--font-cn);
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 300;
+      color: var(--charcoal);
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+    }
+    .day-title-en {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 17px;
+      color: var(--text-muted);
+    }
+    .day-intro {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      max-width: 640px;
+      margin: 28px auto 0;
+      text-align: center;
+      font-style: italic;
+    }
+
+    /* Timeline */
+    .timeline-container {
+      max-width: 720px;
+      margin: 56px auto;
+      padding: 0 24px;
+      position: relative;
+    }
+    .timeline-container::before {
+      content: '';
+      position: absolute;
+      left: 54px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--border-light);
+    }
+    .timeline-item {
+      display: flex;
+      gap: 28px;
+      margin-bottom: 32px;
+      position: relative;
+    }
+    .timeline-time {
+      flex-shrink: 0;
+      width: 52px;
+      text-align: right;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--gold);
+      font-weight: 600;
+      padding-top: 4px;
+      line-height: 1.5;
+    }
+    .timeline-dot {
+      flex-shrink: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 3px solid var(--cream);
+      box-shadow: 0 0 0 2px var(--gold);
+      margin-top: 8px;
+      z-index: 1;
+    }
+    .timeline-content {
+      flex: 1;
+      background: var(--warm-white);
+      padding: 20px 24px;
+      border-radius: 2px;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.3s ease;
+    }
+    .timeline-content:hover {
+      box-shadow: var(--shadow-soft);
+      border-color: var(--border-light);
+    }
+    .timeline-content h4 {
+      font-family: var(--font-cn);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+    }
+    .timeline-content p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+    .timeline-duration {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--cream);
+      padding: 2px 10px;
+      border-radius: 10px;
+      margin-top: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Info cards row */
+    .info-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      max-width: 800px;
+      margin: 0 auto 64px;
+      padding: 0 24px;
+    }
+    .info-card {
+      background: var(--warm-white);
+      padding: 24px;
+      border-radius: 2px;
+      border: 1px solid var(--border-subtle);
+    }
+    .info-card-icon {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    .info-card h5 {
+      font-family: var(--font-cn);
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .info-card p {
+      font-size: 14px;
+      color: var(--text-primary);
+      line-height: 1.65;
+    }
+
+    /* Day separator */
+    .day-separator {
+      text-align: center;
+      padding: 40px 0 0;
+    }
+    .day-separator-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--text-muted);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 13px;
+      letter-spacing: 3px;
+    }
+    .day-separator-line {
+      width: 60px;
+      height: 1px;
+      background: var(--border-light);
+    }
+
+    /* ━━━ Footer ═══ */
+    .footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,0.45);
+      padding: 64px 24px 40px;
+      text-align: center;
+    }
+    .footer-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16px;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+    .footer-copy {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* ═══ Responsive ═══ */
+
+    @media (max-width: 768px) {
+      .nav-bar { display: none; }
+      .day-tab-nav { display: block; }
+      .section { padding: 70px 20px; }
+      .map-section { padding: 60px 16px; }
+      .hero-content { padding: 40px 20px 70px; }
+      .hero-meta { gap: 20px; }
+      /* Table mobile */
+      .overview-table-wrap { border-radius: 2px; }
+      .overview-table th, .overview-table td { padding: 12px 14px; font-size: 13px; }
+      .table-theme { font-size: 14px; }
+      .table-route { min-width: 160px; }
+      .hide-mobile { display: none; }
+      .summary-bar { gap: 28px; padding: 36px 20px; }
+      .day-hero-image { height: 40vh; min-height: 280px; }
+      /* Map pin mobile: shrink labels, allow wrap */
+      .map-pin { transform: translate(-50%, -50%) scale(0.82); white-space: normal; max-width: 120px; text-align: center; }
+      .map-pin:hover { transform: translate(-50%, -55%) scale(0.9); }
+      .pin-label { padding: 4px 8px; }
+      .pin-label b { font-size: 11px; }
+      .pin-label em { font-size: 9px; }
+      .map-info-badge { font-size: 10px; padding: 7px 14px; bottom: 12px; left: 12px; }
+      .map-route-list { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+      .timeline-container::before { left: 34px; }
+      .timeline-time { width: 32px; font-size: 13px; }
+      .timeline-dot { width: 8px; height: 8px; margin-top: 6px; }
+      .timeline-item { gap: 16px; margin-bottom: 24px; }
+      .timeline-content { padding: 16px 18px; }
+      .info-row { grid-template-columns: 1fr; gap: 12px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title { letter-spacing: 4px; }
+      .hero-meta { flex-direction: column; align-items: center; gap: 10px; }
+      .hero-meta span::before { display: none !important; }
+      .hero-subtitle { letter-spacing: 3px; }
+      .section-title { letter-spacing: 3px; }
+      .overview-table th, .overview-table td { padding: 10px 12px; font-size: 12px; }
+      .table-theme { font-size: 13px; }
+      .day-header { padding: 40px 20px 32px; }
+      .day-intro { font-size: 16px; }
+      .timeline-container { padding: 0 16px; }
+      /* Map ultra-mobile */
+      .map-pin { transform: translate(-50%, -50%) scale(0.72); max-width: 90px; }
+      .pin-label b { font-size: 10px; letter-spacing: 0.5px; }
+      .pin-label em { font-size: 8px; display: none; } /* hide English on tiny screens */
+      .map-route-list { grid-template-columns: 1fr; gap: 6px; }
+      .map-route-item { padding: 10px 14px; }
+    }
+
+    @media (max-width: 360px) {
+      .section { padding: 56px 16px; }
+      .hero-title-en { font-size: 16px; letter-spacing: 2px; }
+      .table-date { font-size: 13px; }
+      .table-theme { font-size: 12px; }
+      .map-section { padding: 48px 12px; }
+      .map-pin { transform: translate(-50%, -50%) scale(0.65); max-width: 75px; }
+    }
+
+    /* Smooth fade-in on scroll — default visible for no-JS safety */
+    .fade-in {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    /* JS-enhanced: hide first, then reveal on scroll */
+    body.js-ready .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    body.js-ready .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }</style>
+</head>
+
+<body>
+
+<!-- ═════ NAVIGATION ═══ -->
+<nav class="nav-bar" id="navbar">
+  <div class="nav-logo">NZ</div>
+  <ul class="nav-links">
+    <li><a href="#map">路线</a></li>
+    <li><a href="#overview">概览</a></li>
+    <li><a href="#arrival">抵达</a></li>
+    <li><a href="#day1">Day 1</a></li>
+    <li><a href="#day2">Day 2</a></li>
+    <li><a href="#day3">Day 3</a></li>
+    <li><a href="#day4">Day 4</a></li>
+    <li><a href="#day5">Day 5</a></li>
+    <li><a href="#day6">Day 6</a></li>
+    <li><a href="#day7">Day 7</a></li>
+  </ul>
+</nav>
+
+<!-- ═════ HERO ═══ -->
+<section class="hero" id="hero">
+  <img class="hero-bg" src="images/Queenstown_Skyline_Gondola_at__2026-05-07T09-11-07.png" alt="Queenstown Skyline">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-subtitle">Road Trip · South Island</p>
+    <h1 class="hero-title">新西兰南岛</h1>
+    <p class="hero-title-en">Autumn Journey Through Middle-earth</p>
+    <div class="hero-meta">
+      <span>2025.04.26 — 05.03</span>
+      <span>8 Days · 7 Nights</span>
+      <span>Self-drive</span>
+      <span>Autumn</span>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span style="color:rgba(255,255,255,0.4);font-size:11px;letter-spacing:2px;text-transform:uppercase;">Scroll</span>
+    <div class="scroll-hint-line"></div>
+  </div>
+</section>
+
+<!-- ═════ DAY TAB NAV (sticky top, mobile) ═══ -->
+<nav class="day-tab-nav" id="dayTabNav">
+  <div class="day-tab-inner">
+    <a class="day-tab" href="#map" data-target="map">路线</a>
+    <a class="day-tab" href="#overview" data-target="overview">概览</a>
+    <a class="day-tab" href="#arrival" data-target="arrival">抵达</a>
+    <a class="day-tab" href="#day1" data-target="day1">D1</a>
+    <a class="day-tab" href="#day2" data-target="day2">D2</a>
+    <a class="day-tab" href="#day3" data-target="day3">D3</a>
+    <a class="day-tab" href="#day4" data-target="day4">D4</a>
+    <a class="day-tab" href="#day5" data-target="day5">D5</a>
+    <a class="day-tab" href="#day6" data-target="day6">D6</a>
+    <a class="day-tab" href="#day7" data-target="day7">D7</a>
+  </div>
+</nav>
+
+<!-- ═════ MAP SECTION (moved before overview) ═══ -->
+<section class="map-section" id="map">
+  <div class="section-header fade-in">
+    <p class="section-label">The Route</p>
+    <h2 class="section-title">路线地图</h2>
+    <div class="section-divider"></div>
+  </div>
+
+  <!-- ═══ Watercolor Map + Pin Labels ═══ -->
+  <div class="map-artwork fade-in">
+    <!-- Background: hand-drawn watercolor illustration -->
+    <img class="map-bg-img" src="images/Hand_drawn_watercolor_illustra_2026-05-07T09-23-40.png" alt="New Zealand South Island">
+
+    <!-- Pin Labels — positioned over the map (coordinates matched to actual watercolor illustration geography) -->
+    <!-- 西南部枢纽 -->
+    <div class="map-pin" style="top:63%; left:34%;">📍<span class="pin-label"><b>皇后镇</b><em>Queenstown</em></span></div>
+    <!-- 皇后镇东北 → 箭镇 -->
+    <div class="map-pin" style="top:56%; left:53%;">📍<span class="pin-label"><b>箭镇</b><em>Arrowtown</em></span></div>
+    <!-- 箭镇北偏西 → 瓦纳卡湖 -->
+    <div class="map-pin" style="top:46%; left:44%;">📍<span class="pin-label"><b>瓦纳卡</b><em>Wanaka</em></span></div>
+    <!-- 皇后镇西北 → 格林诺奇 -->
+    <div class="map-pin" style="top:41%; left:22%;" data-subtle>📍<span class="pin-label"><b>格林诺奇</b><em>Glenorchy</em></span></div>
+    <!-- 中北部山脉 → 库克山 -->
+    <div class="map-pin" style="top:28%; left:67%;">📍<span class="pin-label"><b>库克山</b><em>Mt Cook</em></span></div>
+    <!-- 库克山东南 → 特维泽尔 -->
+    <div class="map-pin" style="top:39%; left:74%;" data-subtle>📍<span class="pin-label"><b>特维泽尔</b><em>Twizel</em></span></div>
+    <!-- 东海岸由北向南 → 提马鲁 -->
+    <div class="map-pin" style="top:57%; left:86%;">📍<span class="pin-label"><b>提马鲁</b><em>Timaru</em></span></div>
+    <!-- 提马鲁南偏内 → 奥马鲁 -->
+    <div class="map-pin" style="top:65%; left:83%;">📍<span class="pin-label"><b>奥马鲁</b><em>Oamaru</em></span></div>
+    <!-- 奥马鲁与但尼丁之间海岸 → 摩拉基圆石 -->
+    <div class="map-pin" style="top:61%; left:89%;" data-subtle>📍<span class="pin-label"><b>摩拉基圆石</b><em>Moeraki Boulders</em></span></div>
+    <!-- 东海岸南部大城 → 但尼丁 -->
+    <div class="map-pin" style="top:76%; left:81%;">📍<span class="pin-label"><b>但尼丁</b><em>Dunedin</em></span></div>
+    <!-- 东南端海岸 → 纳吉特角 -->
+    <div class="map-pin" style="top:90%; left:50%;" data-subtle>📍<span class="pin-label"><b>纳吉特角</b><em>Nugget Point</em></span></div>
+    <!-- 新西兰最南点 → 斜坡角 -->
+    <div class="map-pin" style="top:93%; left:36%;" data-subtle>📍<span class="pin-label"><b>斜坡角</b><em>Slope Point</em></span></div>
+    <!-- 西南部湖区 → 蒂阿瑙 -->
+    <div class="map-pin" style="top:77%; left:18%;">📍<span class="pin-label"><b>蒂阿瑙</b><em>Te Anau</em></span></div>
+    <!-- 蒂阿瑙西北内陆 → 米尔福德峡湾 -->
+    <div class="map-pin" style="top:44%; left:7%;" data-subtle>📍<span class="pin-label"><b>米尔福德峡湾</b><em>Milford Sound</em></span></div>
+
+    <!-- Bottom-left info badge -->
+    <div class="map-info-badge">
+      <span class="badge-dot"></span>
+      <span>8 Days · ~1,930km · 7 Stops</span>
+    </div>
+  </div>
+
+  <p class="map-caption fade-in">手绘水彩南岛地图 · 从皇后镇出发，顺时针环游中南部。</p>
+</section>
+
+<!-- ═════ OVERVIEW SECTION ═══ -->
+<section class="section" id="overview">
+  <div class="section-header fade-in">
+    <p class="section-label">Itinerary</p>
+    <h2 class="section-title">行程概览</h2>
+    <div class="section-divider"></div>
+    <p class="section-quote">
+      从皇后镇出发，穿越南阿尔卑斯山脉的秋色，抵达世界尽头的峡湾。<br>
+      这是一场关于山川湖海、彩叶与星空的自驾之旅。
+    </p>
+  </div>
+
+  <!-- Itinerary Table -->
+  <div class="overview-table-wrap fade-in">
+    <table class="overview-table">
+      <thead>
+        <tr>
+          <th>日期</th>
+          <th>主题</th>
+          <th>路线</th>
+          <th class="hide-mobile">里程</th>
+          <th class="hide-mobile">车程</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-day="arrival">
+          <td><span class="table-date">04.26</span></td>
+          <td><b class="table-theme">抵达日</b><small class="table-sub">Arrival</small></td>
+          <td class="table-route">皇后镇机场 → 民宿</td>
+          <td class="hide-mobile">10km</td>
+          <td class="hide-mobile">15min</td>
+        </tr>
+        <tr data-day="day1">
+          <td><span class="table-date">04.27</span></td>
+          <td><b class="table-theme">金秋之路</b><small class="table-sub">Day 1</small></td>
+          <td class="table-route">箭镇 → 克伦威尔 → 瓦纳卡 → 特维泽尔</td>
+          <td class="hide-mobile">325km</td>
+          <td class="hide-mobile">5h15m</td>
+        </tr>
+        <tr data-day="day2">
+          <td><span class="table-date">04.28</span></td>
+          <td><b class="table-theme">雪山冰川</b><small class="table-sub">Day 2</small></td>
+          <td class="table-route">库克山胡克步道 → 提马鲁（企鹅归巢）</td>
+          <td class="hide-mobile">290km</td>
+          <td class="hide-mobile">4h50m</td>
+        </tr>
+        <tr data-day="day3">
+          <td><span class="table-date">04.29</span></td>
+          <td><b class="table-theme">东海岸线</b><small class="table-sub">Day 3</small></td>
+          <td class="table-route">奥马鲁 → 摩拉基圆石 → 隧道沙滩 → 但尼丁</td>
+          <td class="hide-mobile">295km</td>
+          <td class="hide-mobile">5h</td>
+        </tr>
+        <tr data-day="day4">
+          <td><span class="table-date">04.30</span></td>
+          <td><b class="table-theme">世界尽头</b><small class="table-sub">Day 4</small></td>
+          <td class="table-route">纳吉特角 → 斜坡角 → 蒂阿瑙</td>
+          <td class="hide-mobile">450km</td>
+          <td class="hide-mobile">6-7h</td>
+        </tr>
+        <tr data-day="day5">
+          <td><span class="table-date">05.01</span></td>
+          <td><b class="table-theme">峡湾巡礼</b><small class="table-sub">Day 5</small></td>
+          <td class="table-route">蒂阿瑙 → 米尔福德峡湾 → 皇后镇</td>
+          <td class="hide-mobile">435km</td>
+          <td class="hide-mobile">6h</td>
+        </tr>
+        <tr data-day="day6">
+          <td><span class="table-date">05.02</span></td>
+          <td><b class="table-theme">魔戒秘境</b><small class="table-sub">Day 6</small></td>
+          <td class="table-route">格林诺奇 → 天空缆车（日落）</td>
+          <td class="hide-mobile">110km</td>
+          <td class="hide-mobile">2h30m</td>
+        </tr>
+        <tr data-day="day7">
+          <td><span class="table-date">05.03</span></td>
+          <td><b class="table-theme">告别南岛</b><small class="table-sub">Day 7</small></td>
+          <td class="table-route">皇后镇花园 → 市区 → 机场离开</td>
+          <td class="hide-mobile">25km</td>
+          <td class="hide-mobile">1h</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Summary stats -->
+  <div class="summary-bar fade-in">
+    <div class="summary-item">
+      <div class="summary-num">8</div>
+      <div class="summary-label">Days</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-num">~1930</div>
+      <div class="summary-label">Kilometers</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-num">~31h</div>
+      <div class="summary-label">Driving Time</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-num">7</div>
+      <div class="summary-label">Stops</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-num">∞</div>
+      <div class="summary-label">Memories</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     DAILY ITINERARIES
+   ═══════════════════════════════════════ -->
+
+<!-- ===== DAY 1: 抵达日 ===== -->
+<div class="day-section" id="arrival">
+  <img class="day-hero-image fade-in" src="images/Queenstown_Skyline_Gondola_at__2026-05-07T09-11-07.png" alt="Queenstown">
+  <div class="day-header fade-in">
+    <p class="day-number">Arrival Day</p>
+    <h2 class="day-title">抵达日</h2>
+    <p class="day-title-en">April 26th, Saturday</p>
+    <p class="day-intro">
+      越过太平洋，降落在被南阿尔卑斯群山环抱的小城。夜色中的皇后镇，灯火倒映在瓦卡蒂普湖上，旅程从这里开始。
+    </p>
+  </div>
+
+  <div class="timeline-container fade-in">
+    <div class="timeline-item">
+      <div class="timeline-time">21:15</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>皇后镇机场抵达</h4>
+        <p>Queenstown Airport (ZQN)，南岛主要门户机场</p>
+        <span class="timeline-duration">✈ 国际/国内航班</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">21:40</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>前往民宿办理入住</h4>
+        <p>机场附近民宿，步行或短程接驳即可到达，优先选择可自助入住的房源</p>
+        <span class="timeline-duration">🚗 5-10分钟</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">22:00+</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>休整准备</h4>
+        <p>整理证件（护照、驾照翻译件、租车订单）、检查行李、为次日提车做准备</p>
+        <span class="timeline-duration">🏠 民宿休息</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-row fade-in">
+    <div class="info-card">
+      <div class="info-card-icon">🏠</div>
+      <h5>住宿</h5>
+      <p>皇后镇机场附近民宿<br>优先选步行可达或提供免费接驳的民宿</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">⚠️</div>
+      <h5>注意事项</h5>
+      <p>确认自助入住密码；<br>整理好核心证件与租车文件齐全</p>
+    </div>
+  </div>
+</div>
+
+<div class="day-separator"><span class="day-separator-inner"><span class="day-separator-line"></span> continue journey <span class="day-separator-line"></span></span></div>
+
+<!-- ===== DAY 1: 金秋之路 ===== -->
+<div class="day-section" id="day1">
+  <img class="day-hero-image fade-in" src="images/New_Zealand_Arrowtown_in_autum_2026-05-07T09-10-22.png" alt="Arrowtown Autumn">
+  <div class="day-header fade-in">
+    <p class="day-number">Day One</p>
+    <h2 class="day-title">金秋之路</h2>
+    <p class="day-title-en">Arrowtown · Cromwell · Wanaka · Twizel</p>
+    <p class="day-intro">
+      这是整趟旅程最绚烂的一段。箭镇的红叶、瓦纳卡的孤树、克伦威尔的果园——南岛的秋天在这一天倾尽全力。
+    </p>
+  </div>
+
+  <div class="timeline-container fade-in">
+    <div class="timeline-item">
+      <div class="timeline-time">09:00</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>机场提车 + 超市采购</h4>
+        <p>New World超市采购食材：肉类、蔬菜、水果、饮用水等，为后续民宿做饭做准备</p>
+        <span class="timeline-duration">🚗 提车检查 + 🛒 30min购物</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">09:45</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>箭镇 Arrowtown</h4>
+        <p>打卡黄金老街、阿罗河畔，欣赏秋季漫山遍野的金红彩叶，感受淘金时代的历史余韵</p>
+        <span class="timeline-duration">📍 2h15m 游玩</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">12:00</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>克伦威尔 Cromwell</h4>
+        <p>"水果之都"，在小镇游玩并享用午餐。推荐：Cromwell Takeaways 或 Wang Chinese Restaurant</p>
+        <span class="timeline-duration">🍽 1小时 午餐+游览</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">13:50</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>瓦纳卡 Wanaka</h4>
+        <p>打卡瓦纳卡湖与标志性的孤独树（Wanaka Tree），湖水清澈如镜，拍照出片圣地</p>
+        <span class="timeline-duration">📷 2h10m 游玩</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">19:30</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>抵达特维泽尔 Twizel</h4>
+        <p>办理民宿入住，夜间可前往无遮挡处观星——这里是国际黑暗天空保护区，星空绝佳</p>
+        <span class="timeline-duration">⭐ 观星胜地</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-row fade-in">
+    <div class="info-card">
+      <div class="info-card-icon">🛣</div>
+      <h5>路程</h5>
+      <p>总里程 325km<br>纯车程 ~5h15m<br>路况良好，郊区湖景公路为主</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🍽</div>
+      <h5>餐饮</h5>
+      <p>午餐：克伦威尔<br>Cromwell Takeaways (~NZ$20/人)<br>晚餐：民宿自炊</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🏠</div>
+      <h5>住宿</h5>
+      <p>特维泽尔 Twizel 民宿<br>优选带厨房、停车方便的民宿</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">💡</div>
+      <h5>Tips</h5>
+      <p>山路弯道多，减速慢行；<br>New World超市8:00-21:00营业；<br>观星注意保暖防风</p>
+    </div>
+  </div>
+</div>
+
+<div class="day-separator"><span class="day-separator-inner"><span class="day-separator-line"></span> into the alps <span class="day-separator-line"></span></span></div>
+
+<!-- ===== DAY 2: 雪山冰川 ===== -->
+<div class="day-section" id="day2">
+  <img class="day-hero-image fade-in" src="images/Mount_Cook_Aoraki_New_Zealand__2026-05-07T09-10-27.png" alt="Mount Cook">
+  <div class="day-header fade-in">
+    <p class="day-number">Day Two</p>
+    <h2 class="day-title">雪山冰川</h2>
+    <p class="day-title-en">Mount Cook · Timaru · Penguin Parade</p>
+    <p class="day-intro">
+      站在新西兰最高峰脚下仰望万年冰川，傍晚时分在海边等待小蓝企鹅蹒跚归来。从高山到海洋，一天之内跨越两种极致。
+    </p>
+  </div>
+
+  <div class="timeline-container fade-in">
+    <div class="timeline-item">
+      <div class="timeline-time">08:30</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>特维泽尔出发</h4>
+        <p>沿风景秀丽的山区公路向库克山方向行驶</p>
+        <span class="timeline-duration">🚗 出发</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">10:00</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>库克山胡克步道 Hooker Valley Track</h4>
+        <p>徒步至第一座吊桥（往返约1km），近距离欣赏库克山主峰、冰川融水河流与壮观的高山景观</p>
+        <span class="timeline-duration">🥾 1小时 徒步</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">11:20</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>Astro Cafe 午餐</h4>
+        <p>背靠库克山的景观餐厅，视野极佳。推荐烤肠套餐、火腿三明治+咖啡。注意16:00停止营业！</p>
+        <span class="timeline-duration">☕ 1小时 午餐</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">17:00</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>抵达提马鲁 Timaru</h4>
+        <p>PAK'nSAVE超市采购食材后，前往市区晚餐</p>
+        <span class="timeline-duration">🚗 3h10m 车程</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">19:30</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>小蓝企鹅归巢 Caroline Bay</h4>
+        <p>在卡洛琳海湾安静地观看野生小蓝企鹅从大海归巢，保持5米以上距离，严禁闪光灯</p>
+        <span class="timeline-duration">🐧 1小时 自然奇观</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-row fade-in">
+    <div class="info-card">
+      <div class="info-card-icon">🛣</div>
+      <h5>路程</h5>
+      <p>总里程 290km<br>纯车程 ~4h50m<br>前段山区公路，后段平原高速</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🍽</div>
+      <h5>餐饮</h5>
+      <p>午餐：Astro Cafe (~NZ$28/人)<br>晚餐：Timaru Fish Shop 或 Cafe 1901</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🏠</div>
+      <h5>住宿</h5>
+      <p>提马鲁 Timaru 民宿<br>优选靠近市区或Caroline Bay</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">💡</div>
+      <h5>Tips</h5>
+      <p>胡克步道穿舒适运动鞋带水；<br>Astro Cafe需提前规划午餐时间；<br>看企鹅保持安静和距离</p>
+    </div>
+  </div>
+</div>
+
+<div class="day-separator"><span class="day-separator-inner"><span class="day-separator-line"></span> coastal wonders <span class="day-separator-line"></span></span></div>
+
+<!-- ===== DAY 3: 东海岸线 ===== -->
+<div class="day-section" id="day3">
+  <img class="day-hero-image fade-in" src="images/Tunnel_Beach__Dunedin_New_Zeal_2026-05-07T10-28-43.png" alt="Tunnel Beach Dunedin">
+  <div class="day-header fade-in">
+    <p class="day-number">Day Three</p>
+    <h2 class="day-title">东海岸线</h2>
+    <p class="day-title-en">Moeraki Boulders · Sandfly Bay · Dunedin</p>
+    <p class="day-intro">
+      巨大的圆石静卧沙滩，海狮慵懒地晒着太阳，隧道尽头是壮阔的石拱门。这一天属于太平洋的馈赠。
+    </p>
+  </div>
+
+  <div class="timeline-container fade-in">
+    <div class="timeline-item">
+      <div class="timeline-time">09:15</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>提马鲁滨海步道 & 卡洛琳海湾</h4>
+        <p>清晨漫步海滨步道，欣赏蓝海与金黄草甸交相辉映</p>
+        <span class="timeline-duration">🌊 30分钟</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">10:45</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>奥马鲁海滩 Oamaru Beach</h4>
+        <p>感受东海岸的海风与浪花，这座维多利亚风格的小城别具一格</p>
+        <span class="timeline-duration">🏖 45分钟</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">12:10</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>摩拉基大圆石 Moeraki Boulders</h4>
+        <p>科科希海滩上的巨型圆石奇观——数吨重的完美球体从沙中探出，大自然的鬼斧神工</p>
+        <span class="timeline-duration">🪨 1小时 游玩+午餐</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">13:50</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>桑弗莱湾 Sandfly Bay</h4>
+        <p>野生海狮群的栖息地，感受原始自然的野性氛围，保持安全距离观赏</p>
+        <span class="timeline-duration">🦭 40分钟</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">15:00</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>隧道沙滩 Tunnel Beach</h4>
+        <p>往返2km徒步，穿过人工岩洞隧道，尽头是雄伟的石拱门与海景平台</p>
+        <span class="timeline-duration">🚶 40分钟 徒步</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">16:00</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>但尼丁 Dunedin 市区</h4>
+        <p>奥塔哥大学校园、但尼丁火车站、第一教堂、鲍德温街（世界最陡街道之一）</p>
+        <span class="timeline-duration">🏛 30分钟 打卡</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-row fade-in">
+    <div class="info-card">
+      <div class="info-card-icon">🛣</div>
+      <h5>路程</h5>
+      <p>总里程 295km<br>纯车程 ~5h<br>沿海公路为主，部分临崖路段</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🍽</div>
+      <h5>餐饮</h5>
+      <p>午餐：摩拉基附近<br>The Flaxmill Cafe (~NZ$20)<br>晚餐：Speight's Brewery</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🏠</div>
+      <h5>住宿</h5>
+      <p>但尼丁 Dunedin 民宿<br>优选靠近市区方便逛吃</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">💡</div>
+      <h5>Tips</h5>
+      <p>沿海公路减速避让落石；<br>海狮保持30米以上距离；<br>但尼丁单行道多注意停车标识</p>
+    </div>
+  </div>
+</div>
+
+<div class="day-separator"><span class="day-separator-inner"><span class="day-separator-line"></span> southern edge <span class="day-separator-line"></span></span></div>
+
+<!-- ===== DAY 4: 世界尽头 ===== -->
+<div class="day-section" id="day4">
+  <img class="day-hero-image fade-in" src="images/Nugget_Point_Lighthouse_New_Ze_2026-05-07T09-10-33.png" alt="Nugget Point Lighthouse">
+  <div class="day-header fade-in">
+    <p class="day-number">Day Four</p>
+    <h2 class="day-title">世界尽头</h2>
+    <p class="day-title-en">Nugget Point · Slope Point · Te Anau</p>
+    <p class="day-intro">
+      站在南岛最东南角的悬崖灯塔前，太平洋的风从四面八方吹来。今天我们一路向南，直到无路可走。
+    </p>
+  </div>
+
+  <div class="timeline-container fade-in">
+    <div class="timeline-item">
+      <div class="timeline-time">10:30</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>纳吉特角灯塔 Nugget Point Lighthouse</h4>
+        <p>白色灯塔矗立在悬崖边缘，俯瞰汹涌太平洋，周围散落着礁石"金块"</p>
+        <span class="timeline-duration">🗼 40分钟</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">11:40</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>普卡努伊瀑布 Purakaunui Falls</h4>
+        <p>三层瀑布跌入雨林深处，周围是茂密的原始植被和斑斓秋叶</p>
+        <span class="timeline-duration">💧 30分钟</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">14:10</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>库里欧湾化石森林 Curio Bay</h4>
+        <p>短途徒步观赏1.8亿年前的远古森林化石遗迹，侏罗纪时期的树木化石清晰可见</p>
+        <span class="timeline-duration">🌿 30分钟</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">15:10</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>斜坡角 Slope Point</h4>
+        <p>新西兰本土最南点，徒步往返1.8km，站在大陆尽头感受荒野秋风的呼啸</p>
+        <span class="timeline-duration">🧭 1小时 徒步</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">18:30</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>抵达蒂阿瑙 Te Anau</h4>
+      <p>办理入住后在FreshChoice超市采购，晚餐后沿蒂阿瑙湖北岸滨湖步道漫步</p>
+        <span class="timeline-duration">🚗 2h20m 车程</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-row fade-in">
+    <div class="info-card">
+      <div class="info-card-icon">🛣</div>
+      <h5>路程</h5>
+      <p>总里程 450km<br>纯车程 6-7h<br>南部海岸部分路段无信号</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🍽</div>
+      <h5>餐饮</h5>
+      <p>午餐：Orepuki General Store<br>晚餐：Te Anau 小镇餐厅</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🏠</div>
+      <h5>住宿</h5>
+      <p>蒂阿瑙 Te Anau 民宿<br>优选靠湖边带厨房</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">💡</div>
+      <h5>Tips</h5>
+      <p>提前下载离线地图（Fiordland区域）；<br>斜坡角穿防滑运动鞋；<br>夜间蒂阿瑙气温低带薄外套</p>
+    </div>
+  </div>
+</div>
+
+<div class="day-separator"><span class="day-separator-inner"><span class="day-separator-line"></span> the great fiord <span class="day-separator-line"></span></span></div>
+
+<!-- ===== DAY 5: 峡湾巡礼 ===== -->
+<div class="day-section" id="day5">
+  <img class="day-hero-image fade-in" src="images/Milford_Sound_New_Zealand_fior_2026-05-07T09-11-13.png" alt="Milford Sound">
+  <div class="day-header fade-in">
+    <p class="day-number">Day Five</p>
+    <h2 class="day-title">峡湾巡礼</h2>
+    <p class="day-title-en">Milford Sound · Mirror Lakes · Queenstown</p>
+    <p class="day-intro">
+      鲁德亚德·吉卜林称它为"世界第八大奇迹"。乘船驶入米尔福德峡湾的碧绿水域，瀑布从千米峭壁倾泻而下。
+    </p>
+  </div>
+
+  <div class="timeline-container fade-in">
+    <div class="timeline-item">
+      <div class="timeline-time">07:30</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>蒂阿瑙出发（早出发！）</h4>
+        <p>早发避堵，沿SH94公路直奔米尔福德，不在中途停留</p>
+        <span class="timeline-duration">🚗 2h 直达峡湾</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">10:30</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>米尔福德峡湾游船</h4>
+        <p>2小时海上巡游——近距离观赏斯特灵瀑布、博文瀑布、海豹栖息地和可能出现的宽吻海豚</p>
+        <span class="timeline-duration">🛥 核心行程 2小时</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">13:00</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>Hundred Falls 瀑布群</h4>
+        <p>返程首站，数百条细小瀑布从秋色峭壁同时倾泻而下，极为震撼</p>
+        <span class="timeline-duration">💦 20分钟</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">13:50</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>镜湖 Mirror Lakes</h4>
+        <p>湖面如镜，完美倒映厄尔山脉雪峰，广角镜头出片圣地</p>
+        <span class="timeline-duration">🪞 40分钟</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">15:00</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>Pop's View Lookout</h4>
+        <p>俯瞰SH94公路全景，雪山、秋草、蜿蜒道路尽收眼底</p>
+        <span class="timeline-duration">🔭 20分钟</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">15:50</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>埃格林顿山谷 Eglinton Valley</h4>
+        <p>金黄色的广阔草甸被称为"金色走廊"，《指环王》取景地之一</p>
+        <span class="timeline-duration">🌾 30分钟</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">19:50</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>返回皇后镇</h4>
+        <p>沿途赏秋返回，晚餐错峰打卡 Fergburger 网红汉堡</p>
+        <span class="timeline-duration">🍔 3h30m 返回</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-row fade-in">
+    <div class="info-card">
+      <div class="info-card-icon">🛣</div>
+      <h5>路程</h5>
+      <p>总里程 435km<br>纯车程 ~6h<br>SH94山路弯道集中注意力</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🍽</div>
+      <h5>餐饮</h5>
+      <p>午餐：自备干粮/游船简餐<br>晚餐：Fergburger (~NZ$18)</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🏠</div>
+      <h5>住宿</h5>
+      <p>皇后镇 Queenstown 民宿<br>优选靠近市区或湖边</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">💡</div>
+      <h5>Tips</h5>
+      <p>游船务必提前预订确认时间；<br>镜湖广角镜头最佳；<br>市区停车位紧张建议步行</p>
+    </div>
+  </div>
+</div>
+
+<div class="day-separator"><span class="day-separator-inner"><span class="day-separator-line"></span> middle-earth calling <span class="day-separator-line"></span></span></div>
+
+<!-- ===== DAY 6: 魔戒秘境 ===== -->
+<div class="day-section" id="day6">
+  <img class="day-hero-image fade-in" src="images/Glenorchy_New_Zealand__paradis_2026-05-07T09-11-03.png" alt="Glenorchy">
+  <div class="day-header fade-in">
+    <p class="day-number">Day Six</p>
+    <h2 class="day-title">魔戒秘境</h2>
+    <p class="day-title-en">Glenorchy · Skyline · Sunset</p>
+    <p class="day-intro">
+      格林诺奇——"天堂"的起点，《指环王》中精灵国度的入口。黄昏时分坐上天空缆车，在山顶俯瞰整个中土世界的日落。
+    </p>
+  </div>
+
+  <div class="timeline-container fade-in">
+    <div class="timeline-item">
+      <div class="timeline-time">08:30</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>早出发前往格林诺奇</h4>
+        <p>沿瓦卡蒂普湖最美的湖景公路行驶，全程46公里，路况平缓</p>
+        <span class="timeline-duration">🚗 45分钟 湖景公路</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">09:15</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>格林诺奇 Glenorchy</h4>
+        <p>瓦卡蒂普湖沿岸漫步、魔戒取景地打卡，清晨人少光线柔和，出片黄金时段</p>
+        <span class="timeline-duration">🧝 1.5小时</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">11:45</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>瓦卡蒂普湖岸边午餐</h4>
+        <p>The Lakehouse Queenstown 或市区简餐店，湖景正餐补充体力</p>
+        <span class="timeline-duration">🍽 1小时</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">13:15</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>汉利公园 Hanley Park</h4>
+        <p>休闲放松调整节奏，游乐场设施适合轻松漫步</p>
+        <span class="timeline-duration">🎡 1小时</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">15:00</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>天空缆车 Skyline Gondola</h4>
+        <p>乘坐缆车上山，体验滑板车Luge（注意17:00关闭），随后在山顶观景台等候日落</p>
+        <span class="timeline-duration">🚠 2.5h 滑板车+日落</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">16:30</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>山顶日落</h4>
+        <p>5月日落约17:35，提前抢占观景位，黄金时段拍摄皇后镇全景</p>
+        <span class="timeline-duration">🌅 绝美时刻</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">18:00</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>市区晚餐 + 湖边散步</h4>
+        <p>错峰用餐后沿湖边散步，感受皇后镇的夜晚灯光与宁静湖面</p>
+        <span class="timeline-duration">🌙 夜晚放松</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-row fade-in">
+    <div class="info-card">
+      <div class="info-card-icon">🛣</div>
+      <h5>路程</h5>
+      <p>总里程 110km<br>纯车程 ~2h30m<br>以湖景公路和市区路为主</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🍽</div>
+      <h5>餐饮</h5>
+      <p>午餐：The Lakehouse (~NZ$40/人)<br>晚餐：Fergburger 或 The Cow</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🏠</div>
+      <h5>住宿</h5>
+      <p>皇后镇 Queenstown 民宿<br>延续前一晚避免折腾</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">💡</div>
+      <h5>Tips</h5>
+      <p>滑板车16:30前结束最后一圈；<br>日落16:30前到观景台占位；<br>格林诺奇双向两车道减速让行</p>
+    </div>
+  </div>
+</div>
+
+<div class="day-separator"><span class="day-separator-inner"><span class="day-separator-line"></span> farewell <span class="day-separator-line"></span></span></div>
+
+<!-- ===== DAY 7: 告别南岛 ===== -->
+<div class="day-section" id="day7">
+  <img class="day-hero-image fade-in" src="images/Queenstown_Gardens_New_Zealand_2026-05-07T09-11-08.png" alt="Queenstown Gardens">
+  <div class="day-header fade-in">
+    <p class="day-number">Day Seven</p>
+    <h2 class="day-title">告别南岛</h2>
+    <p class="day-title-en">Queenstown Gardens · Departure</p>
+    <p class="day-intro">
+      最后的清晨留给皇后镇花园——玫瑰园里的秋雾未散，红黄叶子铺满步道。带着满满的回忆，从这片中土世界起飞回家。
+    </p>
+  </div>
+
+  <div class="timeline-container fade-in">
+    <div class="timeline-item">
+      <div class="timeline-time">07:30</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>特色早餐</h4>
+        <p>Kaffee Eis（咖啡+甜点）或 Moo Chocolates Cafe（早午餐+手工巧克力），慢享小镇清晨</p>
+        <span class="timeline-duration">☕ 1小时</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">08:50</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>皇后镇花园 Queenstown Gardens</h4>
+        <p>晨雾中的花园格外迷人——红黄秋叶+湖景倒影绝美，人少清净，适合最后放空</p>
+        <span class="timeline-duration">🌹 1h10m 漫步</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">10:00</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>市区闲逛 + 伴手礼</h4>
+        <p>采购伴手礼：新西兰蜂蜜、手工巧克力、羊毛制品，超市或小店均可</p>
+        <span class="timeline-duration">🎁 1小时</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">11:30</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>机场还车</h4>
+        <p>检查车辆外观、内饰、油量，办理还车手续，保留凭证拍照记录</p>
+        <span class="timeline-duration">🚗 30分钟 还车</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">14:25</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <h4>登机离开 ✈</h4>
+        <p>办理登机手续+安检+候机，提前2小时抵达。再见，中土世界。</p>
+        <span class="timeline-duration">🛫 行程结束</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-row fade-in">
+    <div class="info-card">
+      <div class="info-card-icon">🛣</div>
+      <h5>路程</h5>
+      <p>总里程 25km<br>纯车程 ~1h<br>市区+机场路为主</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🍽</div>
+      <h5>餐饮</h5>
+      <p>早餐：Kaffee Eis (~NZ$15/人)<br>候机零食提前超市采购</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🏠</div>
+      <h5>住宿</h5>
+      <p>/<br>今日行程结束，机场离开</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">💡</div>
+      <h5>Tips</h5>
+      <p>花园气温低（5-8℃）带防风外套；<br>还车拍照留凭证；<br>液体物品按机场规定打包</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═════ FOOTER ═══ -->
+<footer class="footer">
+  <p class="footer-text">Not all those who wander are lost.</p>
+  <p class="footer-copy">New Zealand South Island Road Trip · April–May 2025</p>
+</footer>
+
+<!-- ═════ SCRIPTS ═══ -->
+<script>
+// Signal that JS is running — enables fade-in animation
+document.body.classList.add('js-ready');
+
+// ── Navbar Scroll Effect ──
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── Fade In on Scroll ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ── Day Tab Nav: scroll spy + click navigation (simplified, robust) ──
+window.addEventListener('load', function() {
+  console.log('[NAV] load event fired');
+  var navItems = document.querySelectorAll('.day-tab');
+  console.log('[NAV] found tabs:', navItems.length);
+  if (!navItems.length) return;
+
+  var sectionIds = ['map','overview','arrival','day1','day2','day3','day4','day5','day6','day7'];
+
+  function getActiveId() {
+    var nav = document.getElementById('dayTabNav');
+    var navH = (nav && getComputedStyle(nav).display !== 'none') ? nav.offsetHeight : 0;
+    var anchorY = navH + 80;
+    var activeId = null;
+    for (var i = 0; i < sectionIds.length; i++) {
+      var el = document.getElementById(sectionIds[i]);
+      if (!el) continue;
+      var top = el.getBoundingClientRect().top;
+      if (top <= anchorY) activeId = sectionIds[i];
+      else break;
+    }
+    return activeId;
+  }
+
+  function update() {
+    var id = getActiveId();
+    for (var i = 0; i < navItems.length; i++) {
+      var t = navItems[i];
+      if (id && t.dataset.target === id) t.classList.add('active');
+      else t.classList.remove('active');
+    }
+  }
+
+  // Click navigation
+  for (var i = 0; i < navItems.length; i++) {
+    (function(tab) {
+      tab.addEventListener('click', function(e) {
+        e.preventDefault();
+        var target = document.getElementById(tab.dataset.target);
+        if (!target) return;
+        var nav = document.getElementById('dayTabNav');
+        var navH = (nav && getComputedStyle(nav).display !== 'none') ? nav.offsetHeight : 0;
+        var top = target.getBoundingClientRect().top + window.scrollY - navH - 8;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+        // Immediately set active
+        for (var j = 0; j < navItems.length; j++) navItems[j].classList.remove('active');
+        tab.classList.add('active');
+      });
+    })(navItems[i]);
+  }
+
+  // Scroll listener
+  var ticking = false;
+  window.addEventListener('scroll', function() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function() {
+      update();
+      ticking = false;
+    });
+  }, { passive: true });
+
+  window.__updateActiveNav = update;
+  update();
+  console.log('[NAV] scroll spy initialized');
+});
+
+// ── Table row click to navigate ──
+(function() {
+  const tableRows = document.querySelectorAll('.overview-table tbody tr[data-day]');
+  tableRows.forEach(row => {
+    row.addEventListener('click', () => {
+      const day = row.dataset.day;
+      if (day === 'arrival') {
+        document.getElementById('arrival')?.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        document.getElementById(day)?.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+})();
+
+</script>
+
+</body>
+</html>
